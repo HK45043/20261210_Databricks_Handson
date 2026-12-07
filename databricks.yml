@@ -1,0 +1,18 @@
+# バンドルのメイン構成ファイル（ルートに必須・ファイル名は databricks.yml 固定）
+bundle:
+  name: git_bundle_handson
+
+# 追加のYAMLファイルを読み込む
+include:
+  - resources/*.yml
+
+# デプロイ先（環境）の定義
+targets:
+  dev:
+    mode: development   # リソース名に [dev ユーザー名] が付き、各自の領域にデプロイされる
+    default: true
+
+  prod:
+    mode: production    # リソース名はそのまま（接頭辞なし）。本番はCI/CDからデプロイする想定
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
